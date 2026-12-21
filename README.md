@@ -7,10 +7,6 @@
 </p>
 
 <p align="center">
-  <a href="https://packagist.org/packages/harness-racing/php-sdk"><img src="https://img.shields.io/packagist/v/harness-racing/php-sdk.svg?label=packagist" alt="Latest version"></a>
-  <a href="https://packagist.org/packages/harness-racing/php-sdk"><img src="https://img.shields.io/packagist/dt/harness-racing/php-sdk.svg" alt="Downloads"></a>
-  <a href="https://github.com/harness-racing/php-sdk/actions/workflows/tests.yml"><img src="https://github.com/harness-racing/php-sdk/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
-  <img src="https://img.shields.io/packagist/php-v/harness-racing/php-sdk.svg" alt="PHP 8.1+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue.svg" alt="MIT licence"></a>
 </p>
 
