@@ -598,9 +598,6 @@ Both, and monté too: every race carries its `gait` and its `start` (autostart o
 **Are ids stable?**
 Yes. A horse, driver, trainer or racecourse keeps one id across the countries and sources it appears in, and a race keeps its id from card to result.
 
-**Can I use the data commercially?**
-Yes, in your own apps, sites and models, and show the results to your users. Reselling or republishing the data itself is not allowed. The terms are at [harnessracingapi.com/terms](https://harnessracingapi.com/terms).
-
 **Where do I get help?**
 [support@developerdata.net](mailto:support@developerdata.net), or the support page at [harnessracingapi.com/support](https://harnessracingapi.com/support). Quote the request id (`$response->requestId()` or `$e->requestId`) and it is found in seconds.
 
