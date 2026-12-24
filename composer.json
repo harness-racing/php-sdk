@@ -5,7 +5,7 @@
     "license": "MIT",
     "keywords": [
         "harness racing", "harness racing api", "trotting", "trotting api", "travsport", "trot", "pacing", "standardbred",
-        "horse racing api", "racecards", "race results", "racing odds", "racing data", "sports data api", "betting data",
+        "horse racing api", "racecards", "race results", "racing odds", "racing data", "sports data api",
         "webhooks", "server-sent events", "sdk", "php", "v75", "v86", "quinte"
     ],
     "homepage": "https://harnessracingapi.com",
