@@ -599,7 +599,7 @@ Both, and monté too: every race carries its `gait` and its `start` (autostart o
 Yes. A horse, driver, trainer or racecourse keeps one id across the countries and sources it appears in, and a race keeps its id from card to result.
 
 **Where do I get help?**
-[support@developerdata.net](mailto:support@developerdata.net), or the support page at [harnessracingapi.com/support](https://harnessracingapi.com/support). Quote the request id (`$response->requestId()` or `$e->requestId`) and it is found in seconds.
+Use the support page at [harnessracingapi.com/support](https://harnessracingapi.com/support). Quote the request id (`$response->requestId()` or `$e->requestId`) and it is found in seconds.
 
 ## Contributing
 
@@ -612,6 +612,5 @@ The SDK is MIT licensed, see [LICENSE](LICENSE). The data the API serves is lice
 ---
 
 <p align="center">
-  Built and run by <a href="https://developerdata.net">Developer Data</a>.<br>
   <a href="https://harnessracingapi.com"><strong>Harness Racing API</strong></a>: the trotting and pacing data API for 19 countries.
 </p>

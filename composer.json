@@ -11,12 +11,11 @@
     "homepage": "https://harnessracingapi.com",
     "support": {
         "docs": "https://harnessracingapi.com/documentation",
-        "email": "support@developerdata.net",
         "issues": "https://github.com/harness-racing/php-sdk/issues",
         "source": "https://github.com/harness-racing/php-sdk"
     },
     "authors": [
-        { "name": "Developer Data", "email": "support@developerdata.net", "homepage": "https://harnessracingapi.com" }
+        { "name": "Harness Racing API", "homepage": "https://harnessracingapi.com" }
     ],
     "require": {
         "php": ">=8.1",
