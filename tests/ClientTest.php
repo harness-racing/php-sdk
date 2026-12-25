@@ -237,4 +237,18 @@ final class ClientTest extends TestCase
         $this->t->raw(200, "{\"id\":\"a\"}\n{\"id\":\"b\"}\n");
         self::assertSame(['a', 'b'], array_map(fn($r) => $r['id'], iterator_to_array($hr->archive->dayRaces('2025-06-01'))));
     }
+
+    public function testEveryResultGoes31DaysAtATime(): void
+    {
+        $hr = $this->client();
+        $this->t->json(200, ['data' => [['id' => 'a']], 'meta' => []]);
+        $this->t->json(200, ['data' => [['id' => 'b']], 'meta' => []]);
+        $ids = [];
+        foreach ($hr->archive->everyResult('2025-01-01', new \DateTimeImmutable('2025-02-10'), 'SE') as $race) {
+            $ids[] = $race['id'];
+        }
+        self::assertSame(['a', 'b'], $ids);
+        self::assertSame(['from' => '2025-01-01', 'to' => '2025-01-31', 'country' => 'SE'], $this->t->query(0));
+        self::assertSame(['from' => '2025-02-01', 'to' => '2025-02-10', 'country' => 'SE'], $this->t->query(1));
+    }
 }

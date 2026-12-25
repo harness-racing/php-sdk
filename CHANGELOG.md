@@ -2,6 +2,10 @@
 
 All notable changes to `harness-racing/php-sdk` are recorded here. The project follows [Semantic Versioning](https://semver.org).
 
+## 1.1.0
+
+- New: `archive->everyResult()` walks results between two days however far apart. The API takes at most 31 days a call, so the longer spans the README showed for `archive->results()` were refused.
+
 ## 1.0.0 (2026-12-22)
 
 The first release, covering all 68 endpoints of the [Harness Racing API](https://harnessracingapi.com) v1.

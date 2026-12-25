@@ -118,7 +118,7 @@ More in [`examples/`](examples): the race day, a changes watcher, the live strea
 |---|---|
 | **Free** | Yesterday's results, every country and runner; countries, racecourses, coverage, status; pool games for yesterday |
 | **Live** | Today and the cards ahead, the last 30 days of results, the race-day bundle, changes, odds and price history, game form, webhooks and the live stream |
-| **Archive** | The whole history: results and meetings over any span, whole-day files, search, horses, drivers and trainers |
+| **Archive** | The whole history: results and meetings as far back as held, whole-day files, search, horses, drivers and trainers |
 | **Complete** | Live and Archive together |
 | **Analyst** | Everything, plus ratings and every statistics endpoint, pool shares and payouts |
 
@@ -195,8 +195,10 @@ $hr->games->form($gameId);  // every leg's runners with form, days off, driver a
 ### The archive and backtesting
 
 ```php
-// results and meetings over any span, as far back as held (Archive plan)
-foreach ($hr->archive->results('2024-01-01', '2024-12-31', country: 'SE')->items() as $race) { /* ... */ }
+// every result between two days, as far back as held (Archive plan)
+foreach ($hr->archive->everyResult('2024-01-01', '2024-12-31', 'SE') as $race) { /* ... */ }
+// the same call as the API has it: at most 31 days at a time
+foreach ($hr->archive->results('2025-01-01', '2025-01-31', country: 'SE')->items() as $race) { /* ... */ }
 $hr->archive->meetings('2025-01-01', '2025-01-31', country: 'FR');
 
 // a whole day, every country, as one file: one call a day for a backtest
@@ -354,7 +356,7 @@ All 68 endpoints of API v1. The full reference, with every field and a real exam
 
 | SDK call | Endpoint | Plan | What it gives |
 |---|---|---|---|
-| `$hr->archive->results('2025-01-01', '2025-01-31')` | `GET /v1/archive/results` | Archive | Every result between two days, by country or racecourse, as far back as we hold. For a backtest over months or years, /v1/archive/days/{date} gives a whole day as one file, one call a day. |
+| `$hr->archive->results('2025-01-01', '2025-01-31')` | `GET /v1/archive/results` | Archive | Every result between two days, by country or racecourse, as far back as we hold, at most 31 days a call. `$hr->archive->everyResult()` walks a longer span for you. For a backtest over months or years, /v1/archive/days/{date} gives a whole day as one file, one call a day. |
 | `$hr->archive->downloadDay('2025-06-01', 'csv.gz')` | `GET /v1/archive/days/{date}` | Archive | One day from every country in one download: CSV (a row per runner) or NDJSON (a race a line), each also gzipped. |
 | `$hr->archive->meetings('2025-01-01', '2025-01-31')` | `GET /v1/archive/meetings` | Archive | Every meeting between two days, with its race count. |
 | `$hr->archive->search('Pommeau', type: 'horse')` | `GET /v1/search` | Archive | Find horses, drivers, trainers and racecourses by name. |
@@ -452,7 +454,7 @@ Lists come a page at a time (at most 50 items; the race-day bundle 10 meetings) 
 
 ```php
 // every item of every page, fetched as you go
-foreach ($hr->archive->results('2025-01-01', '2025-03-31', country: 'FR')->items() as $race) { /* ... */ }
+foreach ($hr->archive->results('2025-01-01', '2025-01-31', country: 'FR')->items() as $race) { /* ... */ }
 
 // stop after 200
 foreach ($hr->horses->list(country: 'SE')->items(200) as $horse) { /* ... */ }

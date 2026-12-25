@@ -7,20 +7,40 @@ namespace HarnessRacing\Resource;
 use HarnessRacing\Response;
 
 /**
- * The archive: results and meetings over any span, whole days as files, and search. Archive plan and up.
+ * The archive: results and meetings as far back as held, whole days as files, and search. Archive plan and up.
  */
 final class Archive extends Resource
 {
     public const FORMATS = ['json', 'csv', 'ndjson', 'csv.gz', 'ndjson.gz'];
 
     /**
-     * GET /v1/archive/results: every result between two days, as far back as held.
+     * GET /v1/archive/results: every result between two days, at most 31 days a call.
+     * For longer, use {@see everyResult()}.
      *
      * @param string|list<string>|null $country
      */
     public function results(string|\DateTimeInterface $from, string|\DateTimeInterface $to, string|array|null $country = null, ?string $racecourse = null, ?int $limit = null, ?string $cursor = null, ?int $page = null): Response
     {
         return $this->call('/v1/archive/results', compact('from', 'to', 'country', 'racecourse', 'limit', 'cursor', 'page'));
+    }
+
+    /**
+     * Every result between two days, however far apart: results() 31 days at a time, fetched as you go.
+     *
+     * @param string|list<string>|null $country
+     *
+     * @return \Generator<int, mixed>
+     */
+    public function everyResult(string|\DateTimeInterface $from, string|\DateTimeInterface $to, string|array|null $country = null, ?string $racecourse = null): \Generator
+    {
+        [$at, $last] = array_map(fn($d) => new \DateTimeImmutable(is_string($d) ? $d : $d->format('Y-m-d'), new \DateTimeZone('UTC')), [$from, $to]);
+        while ($at <= $last) {
+            $end = min($last, $at->modify('+30 days'));
+            foreach ($this->results($at->format('Y-m-d'), $end->format('Y-m-d'), $country, $racecourse)->items() as $race) {
+                yield $race;
+            }
+            $at = $end->modify('+1 day');
+        }
     }
 
     /**
